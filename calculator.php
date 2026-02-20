@@ -3,6 +3,13 @@ session_start();
 // Suppress PHP error display - show friendly messages instead
 error_reporting(0);
 ini_set('display_errors', 0);
+
+// Base URL function for standalone calculator
+function base_url($path = '') {
+    $base = 'http://' . $_SERVER['HTTP_HOST'] . '/portfolio';
+    return rtrim($base, '/') . '/' . ltrim($path, '/');
+}
+
 // Scientific PHP Calculator
 
 // Factorial helper (integer only)
@@ -307,6 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Scientific PHP Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/favicon.svg') ?>">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
